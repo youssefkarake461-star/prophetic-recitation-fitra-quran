@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استعادة القراءة النبوية الأولى | الترتيل الفطري والتردد الحيوي</title>
+  <meta name="description" content="مشروع بحثي وتطبيقي لاستعادة الترتيل القرآني الفطري الخالي من التلحين، وقياس أثره الترددي على العصب الحائر وتقلب معدل ضربات القلب (HRV) بإيقاع 1.5 Hz." />
+  <meta name="keywords" content="الترتيل الفطري, القراءة النبوية الأولى, تردد 1.5 Hz, العصب الحائر, HRV, أبحاث قرآنية, يوسف كراكي, ترددات الاستشفاء" />
+  <meta name="author" content="يوسف كراكي - Youssef Karaki" />
+
+  <!-- خطوط عربية عصرية وقرآنية -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #0b111a;
+      --bg-card: #131c2a;
+      --bg-card-hover: #182436;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --accent-teal: #2dd4bf;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding-bottom: 90px;
+    }
+
+    .quran-font { font-family: 'Amiri', serif; }
+
+    /* الشريط العلوي */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 17, 26, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1100px; margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .brand {
+      font-weight: 700; font-size: 1.15rem; color: var(--gold);
+      display: flex; align-items: center; gap: 0.5rem; text-decoration: none;
+    }
+    nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+    nav a {
+      color: var(--text-muted); text-decoration: none; font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--gold); }
+
+    /* الحاوية العامة */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 4.5rem 0; border-bottom: 1px solid var(--border); }
+
+    /* قسم الواجهة الرئيسية Hero */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+      text-align: center;
+      background: radial-gradient(circle at top center, rgba(212, 175, 55, 0.09), transparent 65%);
+    }
+    .badge {
+      display: inline-block; padding: 0.35rem 1rem;
+      border-radius: 999px; background: var(--gold-soft);
+      color: var(--gold); font-size: 0.85rem; font-weight: 600;
+      border: 1px solid rgba(212, 175, 55, 0.3); margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 700; line-height: 1.3; margin-bottom: 1.2rem;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      max-width: 720px; margin: 0 auto 2rem;
+      color: var(--text-muted); font-size: 1.1rem;
+    }
+    .hero-actions {
+      display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn {
+      padding: 0.8rem 1.7rem; border-radius: 10px; font-weight: 600;
+      text-decoration: none; font-size: 0.98rem; cursor: pointer;
+      transition: all 0.2s; border: none; display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary { background: var(--gold); color: #0b111a; }
+    .btn-primary:hover { background: #e5c14b; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* عناوين الأقسام */
+    .section-header { margin-bottom: 2.5rem; }
+    .section-header h2 { font-size: 1.85rem; color: var(--text-main); margin-bottom: 0.5rem; }
+    .section-header p { color: var(--text-muted); max-width: 680px; }
+
+    /* بطاقات الرؤية والمنهج */
+    .grid-3 {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.75rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(212, 175, 55, 0.35); }
+    .card h3 { color: var(--gold); font-size: 1.2rem; margin-bottom: 0.7rem; }
+    .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* تبويبات مكتبة الصوتيات */
+    .tabs {
+      display: flex; gap: 0.7rem; flex-wrap: wrap; margin-bottom: 2rem;
+    }
+    .tab-btn {
+      background: var(--bg-card); color: var(--text-muted);
+      border: 1px solid var(--border); padding: 0.6rem 1.2rem;
+      border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.92rem;
+      transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--gold-soft); color: var(--gold); border-color: var(--gold);
+    }
+
+    /* قائمة الملفات الصوتية */
+    .audio-list { display: flex; flex-direction: column; gap: 1rem; }
+    .audio-item {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.2rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .audio-info h4 { font-size: 1.08rem; margin-bottom: 0.25rem; }
+    .audio-meta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      font-size: 0.85rem; color: var(--text-muted);
+    }
+    .tag {
+      background: rgba(45, 212, 191, 0.1); color: var(--accent-teal);
+      padding: 0.15rem 0.6rem; border-radius: 6px; font-size: 0.8rem;
+    }
+    .audio-controls { display: flex; gap: 0.7rem; align-items: center; }
+    .play-btn {
+      background: var(--gold); color: #0b111a; border: none;
+      padding: 0.55rem 1.2rem; border-radius: 8px; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+    }
+    .dl-link {
+      color: var(--text-muted); text-decoration: none; font-size: 0.88rem;
+      border: 1px solid var(--border); padding: 0.5rem 0.9rem; border-radius: 8px;
+    }
+    .dl-link:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* قسم الأبحاث والمراجع */
+    .research-item {
+      background: var(--bg-card); border-right: 3px solid var(--gold);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); border-left: 1px solid var(--border);
+      padding: 1.5rem; border-radius: 10px; margin-bottom: 1.2rem;
+    }
+    .research-item h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .research-item p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .research-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .research-links a {
+      color: var(--accent-teal); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    }
+    .research-links a:hover { text-decoration: underline; }
+
+    /* قسم الدعم والوقف المعرفي */
+    .support-box {
+      background: linear-gradient(135deg, #131c2a 0%, #1a2639 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 16px; padding: 2.5rem;
+    }
+    .support-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem; margin: 1.8rem 0;
+    }
+    .need-card {
+      background: rgba(11, 17, 26, 0.6); padding: 1.2rem;
+      border-radius: 10px; border: 1px solid var(--border);
+    }
+    .need-card h4 { color: var(--gold); margin-bottom: 0.4rem; font-size: 1rem; }
+    .need-card p { font-size: 0.88rem; color: var(--text-muted); }
+
+    /* المشغل السفلي الثابت */
+    .sticky-player {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(19, 28, 42, 0.97);
+      border-top: 1px solid var(--gold);
+      padding: 0.8rem 1.5rem;
+      display: none; align-items: center; justify-content: space-between;
+      gap: 1rem; z-index: 200; backdrop-filter: blur(10px);
+    }
+    .sticky-player.active { display: flex; flex-wrap: wrap; }
+    .now-playing { font-size: 0.92rem; font-weight: 600; color: var(--gold); }
+    audio { height: 36px; max-width: 450px; width: 100%; }
+
+    footer {
+      text-align: center; padding: 2.5rem 1.5rem;
+      color: var(--text-muted); font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">◈ الترتيل الفطري والتردد الحيوي</a>
+      <nav>
+        <a href="#vision">الرؤية والمنهج</a>
+        <a href="#library">مكتبة الصوتيات</a>
+        <a href="#research">الأبحاث والبيانات</a>
+        <a href="#support">دعم المشروع</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- الواجهة الرئيسية -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge">مشروع بحثي وتطبيقي مستقل • WAV 24-bit</span>
+      <h1>استعادة <span>القراءة النبوية الأولى</span><br>الترتيل الفطري وترددات السكينة</h1>
+      <p>
+        مبادرة علمية وصوتية لإعادة إحياء الترتيل القرآني الفطري المنضبط بمخارج الحروف والوقار الصوتي، بعيداً عن التطريب اللحني، مع دراسة أثره الترددي الحيوي على تحفيز العصب الحائر واستقرار الجهاز العصبي.
+      </p>
+      <div class="hero-actions">
+        <a href="#library" class="btn btn-primary">▶ استمع للعينات الصوتية</a>
+        <a href="#research" class="btn btn-outline">📄 تصفح الأبحاث والبيانات (CSV)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- الرؤية والمنهج -->
+  <section id="vision">
+    <div class="container">
+      <div class="section-header">
+        <h2>الأسس الثلاثة للمشروع</h2>
+        <p>دمج التأصيل اللغوي والقرآني مع القياسات الفيزيولوجية والهندسة الصوتية الدقيقة.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>١. التأصيل القرآني واللغوي</h3>
+          <p>العودة إلى مفهوم "الترتيل" كنظام وترتيب وإخراج دقيق للحروف من مخارجها الصحيحة دون تكلف موسيقي أو ألحان دخيلة تُذهب هيبة النص القرآني.</p>
+        </div>
+        <div class="card">
+          <h3>٢. الرنين الحيوي والعصب الحائر</h3>
+          <p>تحليل البصمة الترددية للقراءة الفطرية الرتيبة (كـدوي النحل) وربطها بالبروتوكول التسعيني (تردد 1.5 Hz) لرفع تقلب معدل ضربات القلب (HRV) وتهدئة التوتر.</p>
+        </div>
+        <div class="card">
+          <h3>٣. النقاء الصوتي القياسي (WAV)</h3>
+          <p>إنتاج تسجيلات صوتية غير مضغوطة تحافظ على الترددات الدقيقة والعميقة (20 - 140 Hz) لضمان وصول الأثر الصوتي والعصبي كاملاً للمستمع.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- مكتبة الصوتيات -->
+  <section id="library">
+    <div class="container">
+      <div class="section-header">
+        <h2>مكتبة الصوتيات والعينات التجريبية</h2>
+        <p>اختر التصنيف الصوتي للاستماع المباشر. يُنصح باستخدام سماعات الرأس في مسارات الترددات العصبية.</p>
+      </div>
+
+      <!-- أزرار التصفية -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="filterAudio('all', this)">الكل</button>
+        <button class="tab-btn" onclick="filterAudio('pure', this)">الترتيل الفطري الصافي</button>
+        <button class="tab-btn" onclick="filterAudio('binaural', this)">الترددات العصبية (1.5 Hz)</button>
+        <button class="tab-btn" onclick="filterAudio('nature', this)">خلفيات طبيعية هادئة</button>
+        <button class="tab-btn" onclick="filterAudio('healing', this)">آيات الشفاء والسكينة</button>
+      </div>
+
+      <!-- قائمة الملفات (يمكنك استبدال روابط src بروابط ملفاتك على Google Drive أو Archive) -->
+      <div class="audio-list" id="audioList">
+
+        <div class="audio-item" data-category="pure">
+          <div class="audio-info">
+            <h4 class="quran-font">سورة الفاتحة — نموذج الترتيل الفطري الأول</h4>
+            <div class="audio-meta">
+              <span class="tag">ترتيل صافي بدون تلحين</span>
+              <span>المدة: 01:15</span>
+              <span>الجودة: WAV / MP3</span>
+            </div>
+          </div>
+          <div class="audio-controls">
+            <button class="play-btn" onclick="playTrack('سورة الفاتحة — الترتيل الفطري', 'PUT_AUDIO_LINK_HERE.mp3')">▶ تشغيل</button>
+            <a href="PUT_DRIVE_LINK_HERE" target="_blank" class="dl-link">تحميل الملف</a>
+          </div>
+        </div>
+
+        <div class="audio-item" data-category="binaural">
+          <div class="audio-info">
+            <h4>جلسة السكينة العصبية — بروتوكول BASE 90</h4>
+            <div class="audio-meta">
+              <span class="tag">تردد 1.5 Hz • العصب الحائر</span>
+              <span>المدة: 35:00</span>
+              <span>الإيقاع: 90 BPM متباطئ</span>
+            </div>
+          </div>
+          <div class="audio-controls">
+            <button class="play-btn" onclick="playTrack('جلسة السكينة العصبية — 1.5 Hz', 'PUT_AUDIO_LINK_HERE.mp3')">▶ تشغيل</button>
+            <a href="PUT_DRIVE_LINK_HERE" target="_blank" class="dl-link">تحميل الملف</a>
+          </div>
+        </div>
+
+        <div class="audio-item" data-category="nature">
+          <div class="audio-info">
+            <h4 class="quran-font">تأملات قرآنية مع صوت الرعد والطبيعة</h4>
+            <div class="audio-meta">
+              <span class="tag">خلفية طبيعية هادئة</span>
+              <span>المدة: 15:00</span>
+              <span>مكساج عميق</span>
+            </div>
+          </div>
+          <div class="audio-controls">
+            <button class="play-btn" onclick="playTrack('تأملات قرآنية مع صوت الرعد', 'PUT_AUDIO_LINK_HERE.mp3')">▶ تشغيل</button>
+            <a href="PUT_DRIVE_LINK_HERE" target="_blank" class="dl-link">تحميل الملف</a>
+          </div>
+        </div>
+
+        <div class="audio-item" data-category="healing">
+          <div class="audio-info">
+            <h4 class="quran-font">مختارات آيات السكينة والاستشفاء</h4>
+            <div class="audio-meta">
+              <span class="tag">آيات الشفاء</span>
+              <span>المدة: 12:30</span>
+              <span>نبرة رتيبة هادئة</span>
+            </div>
+          </div>
+          <div class="audio-controls">
+            <button class="play-btn" onclick="playTrack('مختارات آيات السكينة والاستشفاء', 'PUT_AUDIO_LINK_HERE.mp3')">▶ تشغيل</button>
+            <a href="PUT_DRIVE_LINK_HERE" target="_blank" class="dl-link">تحميل الملف</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- الأبحاث والبيانات المفتوحة -->
+  <section id="research">
+    <div class="container">
+      <div class="section-header">
+        <h2>الأبحاث العلمية ومستودع البيانات المفتوحة</h2>
+        <p>أوراق بحثية محكمة ومجموعات بيانات تجريبية (CSV) موثقة بأرقام تعريف دولية.</p>
+      </div>
+
+      <div class="research-item">
+        <h3>1. التعديل العصبي السمعي التسعيني (Nonagesimal Auditory Neuromodulation)</h3>
+        <p>دراسة هندسية وفسيولوجية حول تصميم بروتوكول صوتي متعدد المسارات بتردد 1.5 Hz لتحفيز العصب الحائر واستعادة التوازن العصبي وتقليل التوتر، مدعومة بقياسات الحلقات الذكية والساعات الحيوية.</p>
+        <div class="research-links">
+          <a href="https://doi.org" target="_blank">🔗 الورقة البحثية على Zenodo (DOI)</a>
+          <a href="https://github.com" target="_blank">💻 مستودع البيانات والملفات على GitHub</a>
+        </div>
+      </div>
+
+      <div class="research-item">
+        <h3>2. دراسة في أصول الترتيل الفطري ومخارج الحروف</h3>
+        <p>بحث لغوي وتاريخي يوضح الفارق الجوهري بين الترتيل القرآني القائم على وضوح الحرف واتزان التردد وبين التلحين الموسيقي المستحدث، مع عرض ملف المشروع التعريفي الكامل.</p>
+        <div class="research-links">
+          <a href="PUT_PDF_DRIVE_LINK_HERE" target="_blank">📄 تحميل ملف المشروع التعريفي (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الدعم والشراكة -->
+  <section id="support">
+    <div class="container">
+      <div class="support-box">
+        <div class="section-header" style="margin-bottom: 1rem;">
+          <h2>دعم المشروع — وقف معرفي مفتوح</h2>
+          <p>لإتمام إنتاج المصحف المرتل كاملاً (114 سورة) بالطريقة الفطرية الصافية وبجودة الاستوديو (WAV) وإتاحته مجاناً للعالم، يحتاج المشروع إلى استكمال البنية التقنية.</p>
+        </div>
+
+        <div class="support-grid">
+          <div class="need-card">
+            <h4>أولاً: التجهيزات والحوسبة</h4>
+            <p>توفير محطة معالجة صوتية ووحدات تخزين عالية السعة لحفظ الملفات الخام غير المضغوطة.</p>
+          </div>
+          <div class="need-card">
+            <h4>ثانياً: الاشتراكات البرمجية</h4>
+            <p>تغطية اشتراكات أدوات الهندسة الصوتية والتحليل الترددي المتقدم والتوليد النقي.</p>
+          </div>
+          <div class="need-card">
+            <h4>ثالثاً: الأرشفة والبث المجاني</h4>
+            <p>تأمين استضافة سحابية دائمة تتيح تحميل الملفات عالية الجودة لكل باحث ومستمع بلا قيود.</p>
+          </div>
+        </div>
+
+        <div class="hero-actions" style="justify-content: flex-start; margin-top: 1.5rem;">
+          <!-- ضع رقم الواتساب الخاص بك مكان 212600000000 أو بريدك الإلكتروني -->
+          <a href="https://wa.me،%20أرغب%20في%20الاستفسار%20عن%20دعم%20مشروع%20الترتيل%20الفطري" target="_blank" class="btn btn-primary">
+            💬 تواصل لطلب بيانات الدعم والرعاية (WhatsApp)
+          </a>
+          <a href="mailto:your-email@example.com" class="btn btn-outline">
+            ✉️ مراسلة عبر البريد الإلكتروني
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- المشغل الصوتي السفلي الثابت -->
+  <div class="sticky-player" id="stickyPlayer">
+    <div class="now-playing" id="nowPlayingTitle">جاري التشغيل...</div>
+    <audio id="mainAudio" controls></audio>
+  </div>
+
+  <footer>
+    <p>مشروع بحثي وتطبيقي مستقل بإشراف الباحث يوسف كراكي (Youssef Karaki) • جميع الملفات متاحة للبحث والنفع العام</p>
+  </footer>
+
+  <!-- برمجة التصفية والتشغيل -->
+  <script>
+    function filterAudio(category, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.audio-item').forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    function playTrack(title, src) {
+      const player = document.getElementById('stickyPlayer');
+      const titleEl = document.getElementById('nowPlayingTitle');
+      const audio = document.getElementById('mainAudio');
+
+      titleEl.textContent = '▶ يستمع الآن: ' + title;
+      if (src !== 'PUT_AUDIO_LINK_HERE.mp3') {
+        audio.src = src;
+        audio.play();
+      } else {
+        alert('هذا زر تجريبي جاهز؛ ضع رابط ملف الصوت الخاص بك مكان PUT_AUDIO_LINK_HERE.mp3 ليعمل فوراً.');
+      }
+      player.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
