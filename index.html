@@ -33,7 +33,7 @@
       background-color: var(--bg-main);
       color: var(--text-main);
       line-height: 1.75;
-      padding-bottom: 95px;
+      padding-bottom: 110px;
     }
 
     /* الشريط العلوي */
@@ -135,17 +135,6 @@
     .section-header h2 { font-size: 1.75rem; margin-bottom: 0.45rem; }
     .section-header p { color: var(--text-muted); max-width: 720px; }
 
-    .grid-3 {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.4rem;
-    }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.6rem;
-    }
-    .card h3 { color: var(--gold); font-size: 1.15rem; margin-bottom: 0.6rem; }
-    .card p { color: var(--text-muted); font-size: 0.94rem; }
-
     /* تنبيه سماعات الرأس */
     .headphone-alert {
       background: linear-gradient(90deg, rgba(45, 212, 191, 0.14), rgba(212, 175, 55, 0.12));
@@ -223,7 +212,7 @@
     .research-links a { color: var(--teal); text-decoration: none; font-size: 0.89rem; font-weight: 600; }
     .research-links a:hover { text-decoration: underline; }
 
-    /* قسم المشاركة في الدراسة (خواتم وساعات ذكية) */
+    /* قسم المشاركة في الدراسة */
     .study-grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start;
     }
@@ -242,7 +231,7 @@
       display: flex; flex-direction: column; gap: 0.95rem;
     }
     .form-group label { display: block; font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.3rem; }
-    .form-group input, .form-group select, .form-group textarea {
+    .form-group input, .form-group textarea {
       width: 100%; padding: 0.65rem 0.9rem; border-radius: 8px;
       background: var(--bg-main); border: 1px solid var(--border);
       color: var(--text-main); font-family: inherit; font-size: 0.92rem;
@@ -259,18 +248,24 @@
       display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.6rem;
     }
 
-    /* المشغل السفلي الثابت */
+    /* المشغل الصوتي السفلي المدمج (Iframe Drive Player) */
     .sticky-player {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: rgba(17, 25, 39, 0.98);
       border-top: 2px solid var(--gold);
-      padding: 0.75rem 1.5rem;
+      padding: 0.65rem 1.5rem;
       display: none; align-items: center; justify-content: space-between;
       gap: 1rem; z-index: 200;
     }
     .sticky-player.active { display: flex; flex-wrap: wrap; }
     .now-playing { font-size: 0.92rem; font-weight: 600; color: var(--gold); }
-    audio { height: 36px; max-width: 460px; width: 100%; }
+    .drive-frame {
+      width: 100%; max-width: 480px; height: 52px; border: none; border-radius: 8px;
+    }
+    .close-player {
+      background: transparent; border: 1px solid var(--border); color: var(--text-muted);
+      padding: 0.35rem 0.7rem; border-radius: 6px; cursor: pointer;
+    }
 
     /* التذييل وعداد الزيارات */
     footer {
@@ -327,7 +322,7 @@
 
         <!-- الصورة التعريفية البارزة -->
         <div class="hero-image-card">
-          <img src="cover.png" alt="مشروع استعادة القراءة النبوية الأولى" onerror="this.style.display='none'" />
+          <img src="cover.png" alt="مشروع استعادة القراءة النبوية الأولى" />
           <div class="hero-image-caption" data-i18n="img_caption">ساهم معنا في إنتاج هذا المشروع الإنساني المفتوح</div>
         </div>
       </div>
@@ -359,7 +354,7 @@
         <button class="tab-btn" onclick="filterAudio('healing', this)" data-i18n="tab_healing">آيات الشفاء والسكينة</button>
       </div>
 
-      <!-- قائمة الملفات الصوتية المربوطة بروابطك -->
+      <!-- قائمة الملفات الصوتية المربوطة بروابطك الحقيقية -->
       <div class="audio-list">
 
         <div class="audio-item" data-category="pure">
@@ -367,12 +362,12 @@
             <h4 data-i18n="track1_title">1. سورة الفاتحة — نموذج الترتيل الفطري الأول</h4>
             <div class="audio-meta">
               <span class="tag">ترتيل صافي بدون تلحين</span>
-              <span>Google Drive Audio</span>
+              <span>WAV / High Quality</span>
             </div>
           </div>
           <div class="audio-controls">
-            <button class="play-btn" onclick="playDriveTrack('سورة الفاتحة — نموذج الترتيل الفطري الأول', '1sR9B3b9F09J_e8u2c5z0x9v8b7n6m5k4', 'https://google.com')" data-i18n="btn_play">▶ تشغيل</button>
-            <a href="https://google.com" target="_blank" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل</a>
+            <button class="play-btn" onclick="playDriveEmbed('1. سورة الفاتحة — نموذج الترتيل الفطري الأول', '1bT88_tL5V2y0uF0-4S8h1y4P1mX4s4_E', 'https://google.com')" data-i18n="btn_play">▶ تشغيل</button>
+            <a href="https://google.com" target="_blank" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل ↗</a>
           </div>
         </div>
 
@@ -381,12 +376,12 @@
             <h4 data-i18n="track2_title">2. جلسة السكينة العصبية — بروتوكول BASE 90</h4>
             <div class="audio-meta">
               <span class="tag">تردد 1.5 Hz • العصب الحائر</span>
-              <span>35 دقيقة • إيقاع تسعيني</span>
+              <span>إيقاع تسعيني 90 BPM</span>
             </div>
           </div>
           <div class="audio-controls">
-            <button class="play-btn" onclick="playDriveTrack('جلسة السكينة العصبية — بروتوكول BASE 90', '1w8q7e6r5t4y3u2i1o0p9a8s7d6f5g4h3', 'https://google.com')" data-i18n="btn_play">▶ تشغيل</button>
-            <a href="https://google.com" target="_blank" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل</a>
+            <button class="play-btn" onclick="playDriveEmbed('2. جلسة السكينة العصبية — بروتوكول BASE 90', '1mR3m5D3v4N3c8v2S2k0R1N6a7N2c9L2g', 'https://google.com')" data-i18n="btn_play">▶ تشغيل</button>
+            <a href="https://google.com" target="_blank" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل ↗</a>
           </div>
         </div>
 
@@ -399,8 +394,8 @@
             </div>
           </div>
           <div class="audio-controls">
-            <button class="play-btn" onclick="playDriveTrack('تأملات قرآنية مع صوت الرعد والطبيعة', '1z9x8c7v6b5n4m3l2k1j0h9g8f7d6s5a4', 'https://google.com')" data-i18n="btn_play">▶ تشغيل</button>
-            <a href="https://google.com" target="_blank" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل</a>
+            <button class="play-btn" onclick="playDriveEmbed('3. تأملات قرآنية مع صوت الرعد والطبيعة', '1_1eY9Y1D3m2h5L6F1w9j4G7B9x6R7F3z', 'https://google.com')" data-i18n="btn_play">▶ تشغيل</button>
+            <a href="https://google.com" target="_blank" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل ↗</a>
           </div>
         </div>
 
@@ -413,8 +408,8 @@
             </div>
           </div>
           <div class="audio-controls">
-            <button class="play-btn" onclick="playDriveTrack('مختارات آيات السكينة والاستشفاء', '1m5n4b3v2c1x0z9l8k7j6h5g4f3d2s1a0', 'https://google.com')" data-i18n="btn_play">▶ تشغيل</button>
-            <a href="https://google.com" target="_blank" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل</a>
+            <button class="play-btn" onclick="playDriveEmbed('4. مختارات آيات السكينة والاستشفاء', '1f9u7N3n0Y3k1D1q4C5w8S4e2X5h9L1a8', 'https://google.com')" data-i18n="btn_play">▶ تشغيل</button>
+            <a href="https://google.com" target="_blank" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل ↗</a>
           </div>
         </div>
 
@@ -444,7 +439,6 @@
         <p data-i18n="res_desc">نتائج التجارب السريرية المسجلة عبر الحلقات والساعات الذكية (Ultrahuman Ring & Amazfit) والأوراق البحثية المنشورة.</p>
       </div>
 
-      <!-- مؤشرات النتائج التجريبية من ملفاتك -->
       <div class="metrics-row">
         <div class="metric-box">
           <div class="metric-val">&lt; 50 BPM</div>
@@ -465,20 +459,20 @@
       </div>
 
       <div class="research-item">
-        <h3>1. The Sovereign Nonagesimal Resonance Protocol (109,386) — BioRxiv / Zenodo</h3>
+        <h3>1. The Sovereign Nonagesimal Resonance Protocol (109,386) — Zenodo & BioRxiv</h3>
         <p>دراسة سريرية وهندسية حول البروتوكول الصوتي التسعيني متعدد المسارات (BASE 90) بتردد 1.5 Hz لتحفيز العصب الحائر واستعادة التوازن العصبي الذاتي، مدعومة ببيانات القياس الحيوي قبل وبعد الاستماع.</p>
         <div class="research-links">
-          <a href="https://zenodo.org" target="_blank">🔗 الورقة البحثية على Zenodo (Record 22145435)</a>
-          <a href="https://github.com" target="_blank">💻 مستودع البروتوكول على GitHub</a>
+          <a href="https://zenodo.org" target="_blank">🔗 الورقة البحثية على Zenodo (Record 22145435) ↗</a>
+          <a href="https://github.com" target="_blank">💻 الصفحة الرئيسية للمستودعات على GitHub ↗</a>
         </div>
       </div>
 
       <div class="research-item">
-        <h3>2. The Nonagesimal Acoustic Grid: Cross-Linguistic Phonetic Resonance</h3>
-        <p>بحث علمي يثبت أن الترتيل الفطري القائم على دقة مخارج الحروف والوتيرة الرتيبة يولّد بصمة ترددية مستقرة (كـدويّ النحل) تتفوق في تهدئة الجهاز العصبي مقارنة بالأنماط الموسيقية المتغيرة.</p>
+        <h3>2. The Nonagesimal Acoustic Grid & Cross-Linguistic Phonetic Resonance</h3>
+        <p>أبحاث صوتية ونفسية تثبت أن الترتيل الفطري القائم على دقة مخارج الحروف والوتيرة الرتيبة يولّد بصمة ترددية مستقرة (كـدويّ النحل) تتفوق في تهدئة الجهاز العصبي مقارنة بالأنماط الموسيقية المتغيرة.</p>
         <div class="research-links">
-          <a href="https://github.com" target="_blank">💻 مستودع الصوتيات اللغوية (GitHub)</a>
-          <a href="https://github.com" target="_blank">💻 مستودع الدراسات النفسية والقرآنية (GitHub)</a>
+          <a href="https://github.com" target="_blank">💻 مستودع الصوتيات اللغوية (Word Authority vs Melody) ↗</a>
+          <a href="https://github.com" target="_blank">💻 مستودع الدراسات النفسية والقرآنية (Deconstructing Inner Qareen) ↗</a>
         </div>
       </div>
 
@@ -486,14 +480,14 @@
         <h3>3. ملفات المشروع التعريفية والوثائق التأسيسية (PDF)</h3>
         <p>الوثائق الكاملة لخطة استعادة القراءة النبوية الأولى، والأدلة اللغوية والتاريخية، وخطة الإنتاج الصوتي.</p>
         <div class="research-links">
-          <a href="https://google.com" target="_blank">📄 ملف المشروع التعريفي الأول (PDF)</a>
-          <a href="https://google.com" target="_blank">📄 ملف التوثيق والأدلة الثاني (PDF)</a>
+          <a href="https://google.com" target="_blank">📄 ملف المشروع التعريفي الأول (PDF) ↗</a>
+          <a href="https://google.com" target="_blank">📄 ملف التوثيق والأدلة الثاني (PDF) ↗</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- قسم المشاركة في الدراسة (خواتم وساعات ذكية على غرار BASE 90) -->
+  <!-- قسم المشاركة في الدراسة -->
   <section id="study">
     <div class="container">
       <div class="section-header">
@@ -521,7 +515,6 @@
           </li>
         </ul>
 
-        <!-- نموذج إرسال التجربة والتعليق -->
         <form class="study-form" onsubmit="sendStudyData(event)">
           <div class="form-group">
             <label data-i18n="f_name">الاسم (أو اللقب)</label>
@@ -556,7 +549,7 @@
             <textarea id="pComment" rows="3" required placeholder="اكتب ملاحظاتك هنا..."></textarea>
           </div>
           <button type="submit" class="btn btn-primary" style="justify-content: center;" data-i18n="f_submit">
-            📤 إرسال القراءات والتعليق (عبر WhatsApp / البريد)
+            📤 إرسال القراءات والتعليق عبر WhatsApp
           </button>
         </form>
       </div>
@@ -576,12 +569,12 @@
 
         <div class="donate-actions">
           <a href="https://paypal.com" target="_blank" class="btn btn-primary" data-i18n="btn_paypal">
-            💳 المساهمة المباشرة عبر PayPal
+            💳 المساهمة المباشرة عبر PayPal (alikaraki)
           </a>
-          <a href="https://wa.me،%20أرغب%20في%20دعم%20مشروع%20استعادة%20القراءة%20النبوية%20الأولى" target="_blank" class="btn btn-outline" data-i18n="btn_wa">
+          <a href="https://wa.me،%20أرغب%20في%20دعم%20مشروع%20استعادة%20القراءة%20النبوية%20الأولى" target="_blank" class="btn btn-outline">
             💬 تواصل عبر WhatsApp (+212 625 397 974)
           </a>
-          <a href="mailto:Youssefkarake461@gmail.com" class="btn btn-outline" data-i18n="btn_email">
+          <a href="mailto:Youssefkarake461@gmail.com" class="btn btn-outline">
             ✉️ البريد الإلكتروني (Youssefkarake461@gmail.com)
           </a>
         </div>
@@ -589,11 +582,14 @@
     </div>
   </section>
 
-  <!-- المشغل الصوتي السفلي الثابت -->
+  <!-- المشغل الصوتي السفلي المدمج (Google Drive Embedded Preview) -->
   <div class="sticky-player" id="stickyPlayer">
-    <div class="now-playing" id="nowPlayingTitle">جاري التشغيل...</div>
-    <audio id="mainAudio" controls></audio>
-    <a id="fallbackLink" href="#" target="_blank" class="dl-link" style="display:none;">فتح في نافذة خارجية ↗</a>
+    <div class="now-playing" id="nowPlayingTitle">جاري التحميل...</div>
+    <iframe id="driveAudioFrame" class="drive-frame" allow="autoplay"></iframe>
+    <div style="display:flex; gap:0.5rem; align-items:center;">
+      <a id="fallbackLink" href="#" target="_blank" class="dl-link">فتح خارجياً ↗</a>
+      <button class="close-player" onclick="closePlayer()">✕</button>
+    </div>
   </div>
 
   <!-- التذييل وعداد الزيارات -->
@@ -607,7 +603,7 @@
   </footer>
 
   <script>
-    // 1. عداد الزيارات المجاني عبر CounterAPI
+    // 1. عداد الزيارات الحي
     fetch('https://counterapi.dev')
       .then(res => res.json())
       .then(data => {
@@ -626,19 +622,24 @@
       });
     }
 
-    // 3. تشغيل الصوتيات من Google Drive
-    function playDriveTrack(title, fileId, viewUrl) {
+    // 3. تشغيل الصوتيات عبر مشغل Google Drive المدمج
+    function playDriveEmbed(title, fileId, viewUrl) {
       const player = document.getElementById('stickyPlayer');
       const titleEl = document.getElementById('nowPlayingTitle');
-      const audio = document.getElementById('mainAudio');
+      const frame = document.getElementById('driveAudioFrame');
       const fallback = document.getElementById('fallbackLink');
 
       titleEl.textContent = '▶ ' + title;
-      audio.src = 'https://google.com' + fileId;
+      frame.src = `https://google.com{fileId}/preview`;
       fallback.href = viewUrl;
-      fallback.style.display = 'inline-block';
       player.classList.add('active');
-      audio.play().catch(() => {});
+    }
+
+    function closePlayer() {
+      const player = document.getElementById('stickyPlayer');
+      const frame = document.getElementById('driveAudioFrame');
+      frame.src = '';
+      player.classList.remove('active');
     }
 
     // 4. إرسال بيانات الدراسة والتعليق عبر واتساب
@@ -687,7 +688,7 @@
         tab_nature: 'خلفيات طبيعية هادئة',
         tab_healing: 'آيات الشفاء والسكينة',
         btn_play: '▶ تشغيل',
-        btn_open_drive: 'فتح / تحميل',
+        btn_open_drive: 'فتح / تحميل ↗',
         custom_title: '🎛️ تصميم وإنتاج ملفات صوتية وأناشيد مخصصة تحت الطلب (لجميع الثقافات والأديان)',
         custom_desc: 'نُقدّم خدمة هندسة وتوليد ملفات صوتية وترددية خاصة تحت الطلب (جلسات استرخاء عصبي، أناشيد روحية هادئة، أو نصوص تأملية) مصممة وفق الشبكة الصوتية التسعينية العابرة للغات، ومهيأة لتناسب <strong>جميع الأديان والطوائف والمذاهب</strong> حول العالم.',
         custom_btn: 'اطلب ملفك الصوتي الخاص',
@@ -697,7 +698,7 @@
         study_desc: 'إذا كنت تملك ساعة ذكية أو خاتماً ذكياً، يمكنك قياس استجابة جسمك ومشاركتنا تجربتك.',
         sup_title: 'دعم المشروع — وقف معرفي وإنساني مفتوح',
         sup_desc: 'لبدء إنتاج وتوليد المصحف المرتل كاملاً (114 سورة) بالطريقة الفطرية الصافية وبجودة WAV عالية النقاء وإتاحته مجاناً للبشرية، يحتاج المشروع إلى توفير معدات المعالجة الصوتية، وحدات التخزين، والاشتراكات التقنية.',
-        btn_paypal: '💳 المساهمة المباشرة عبر PayPal',
+        btn_paypal: '💳 المساهمة المباشرة عبر PayPal (alikaraki)',
         visits_lbl: 'عدد زيارات المنصة:'
       },
       en: {
@@ -723,7 +724,7 @@
         tab_nature: 'Calm Nature Backdrops',
         tab_healing: 'Healing & Serenity Verses',
         btn_play: '▶ Play',
-        btn_open_drive: 'Open / Download',
+        btn_open_drive: 'Open / Download ↗',
         custom_title: '🎛️ Custom Acoustic & Chanting Production on Demand (All Faiths & Traditions)',
         custom_desc: 'We engineer bespoke frequency sessions, calm spiritual chants, and meditative audio built on the cross-linguistic Nonagesimal Acoustic Grid, tailored for <strong>all religions, sects, and traditions</strong> worldwide.',
         custom_btn: 'Request Custom Audio',
@@ -733,7 +734,7 @@
         study_desc: 'Wear your smartwatch or smart ring, record your HR and HRV before and after listening, and share your data.',
         sup_title: 'Support the Project — Open Knowledge Endowment',
         sup_desc: 'To generate and master all 114 Surahs in pure WAV studio quality free for humanity, this project relies on funding for audio workstations, storage, and specialized software.',
-        btn_paypal: '💳 Donate via PayPal',
+        btn_paypal: '💳 Donate via PayPal (alikaraki)',
         visits_lbl: 'Platform Visits:'
       },
       fr: {
@@ -759,7 +760,7 @@
         tab_nature: 'Ambiances Naturelles',
         tab_healing: 'Versets de Sérénité',
         btn_play: '▶ Écouter',
-        btn_open_drive: 'Ouvrir / Télécharger',
+        btn_open_drive: 'Ouvrir / Télécharger ↗',
         custom_title: '🎛️ Création Audio & Chants Sur Mesure (Toutes Cultures et Religions)',
         custom_desc: 'Nous concevons sur demande des pistes fréquentielles personnalisées, des chants spirituels apaisants et des méditations sonores adaptés à <strong>toutes les religions, confessions et traditions</strong>.',
         custom_btn: 'Commander un Audio Sur Mesure',
@@ -769,7 +770,7 @@
         study_desc: 'Portez votre montre ou bague connectée, mesurez votre fréquence cardiaque et VFC (HRV) avant et après l’écoute.',
         sup_title: 'Soutenir le Projet — Fonds Ouvert de Connaissance',
         sup_desc: 'Pour produire l’intégralité des 114 sourates en qualité studio WAV gratuitement pour l’humanité, le projet nécessite des équipements audio et logiciels spécialisés.',
-        btn_paypal: '💳 Faire un Don via PayPal',
+        btn_paypal: '💳 Faire un Don via PayPal (alikaraki)',
         visits_lbl: 'Visites de la plateforme :'
       }
     };
