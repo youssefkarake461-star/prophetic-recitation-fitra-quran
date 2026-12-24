@@ -246,7 +246,9 @@
     .sticky-player.active { display: flex; flex-wrap: wrap; }
     .now-playing { font-size: 0.92rem; font-weight: 600; color: var(--gold); }
     .drive-frame {
-      width: 100%; max-width: 600px; height: 95px; border: none; border-radius: 8px; background: #fff;
+          .player-wrapper { position: relative; width: 100%; max-width: 520px; height: 85px; overflow: hidden; border-radius: 8px; }
+    .drive-frame { width: 100%; height: 95px; border: none; }
+
     }
     .close-player {
       background: transparent; border: 1px solid var(--border); color: var(--text-muted);
@@ -565,7 +567,10 @@
   <!-- المشغل الصوتي السفلي المدمج -->
   <div class="sticky-player" id="stickyPlayer">
     <div class="now-playing" id="nowPlayingTitle">جاري التحميل...</div>
-    <iframe id="driveAudioFrame" class="drive-frame" allow="autoplay"></iframe>
+        <div class="player-wrapper">
+      <iframe id="driveAudioFrame" class="drive-frame" allow="autoplay"></iframe>
+    </div>
+
     <div style="display:flex; gap:0.5rem; align-items:center;">
       <button id="fallbackBtn" class="dl-link">فتح في نافذة خارجية ↗</button>
       <button class="close-player" onclick="closePlayer()">✕</button>
