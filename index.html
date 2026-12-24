@@ -246,7 +246,7 @@
     .sticky-player.active { display: flex; flex-wrap: wrap; }
     .now-playing { font-size: 0.92rem; font-weight: 600; color: var(--gold); }
     .drive-frame {
-      width: 100%; max-width: 480px; height: 58px; border: none; border-radius: 8px; background: #fff;
+      width: 100%; max-width: 480px; height: 95px; border: none; border-radius: 8px; background: #fff;
     }
     .close-player {
       background: transparent; border: 1px solid var(--border); color: var(--text-muted);
@@ -612,7 +612,7 @@
 
     // 3. رابط واتساب الرسمي المباشر (يتجنب حظر wa.me في بعض المتصفحات)
     function openWhatsApp(text) {
-      const waUrl = P + 'whatsapp.com' + '/send?phone=212625397974&text=' + encodeURIComponent(text);
+      const waUrl = P + 'api.' + 'whatsapp.com' + '/send?phone=212625397974&text=' + encodeURIComponent(text);
       window.open(waUrl, '_blank');
     }
 
