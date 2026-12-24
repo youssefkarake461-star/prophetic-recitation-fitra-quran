@@ -9,8 +9,6 @@
   <meta name="author" content="Youssef Karaki" />
 
   <style>
-    @import url('https://googleapis.com');
-
     :root {
       --bg-main: #090e16;
       --bg-card: #111927;
@@ -27,7 +25,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
       background-color: var(--bg-main);
       color: var(--text-main);
       line-height: 1.75;
@@ -167,7 +165,7 @@
     .dl-link {
       color: var(--text-main); text-decoration: none; font-size: 0.86rem;
       border: 1px solid var(--border); padding: 0.5rem 0.9rem; border-radius: 8px;
-      cursor: pointer;
+      cursor: pointer; background: transparent; font-family: inherit;
     }
     .dl-link:hover { border-color: var(--gold); color: var(--gold); }
 
@@ -248,7 +246,7 @@
     .sticky-player.active { display: flex; flex-wrap: wrap; }
     .now-playing { font-size: 0.92rem; font-weight: 600; color: var(--gold); }
     .drive-frame {
-      width: 100%; max-width: 480px; height: 54px; border: none; border-radius: 8px;
+      width: 100%; max-width: 480px; height: 58px; border: none; border-radius: 8px; background: #fff;
     }
     .close-player {
       background: transparent; border: 1px solid var(--border); color: var(--text-muted);
@@ -350,7 +348,7 @@
           </div>
           <div class="audio-controls">
             <button class="play-btn" onclick="playDriveEmbed('1. سورة الفاتحة — نموذج الترتيل الفطري الأول', '1450owknIDqDeWrWQrKcmQu20lZObZQVd')" data-i18n="btn_play">▶ تشغيل</button>
-            <a onclick="openDriveFile('1450owknIDqDeWrWQrKcmQu20lZObZQVd')" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل ↗</a>
+            <button onclick="openDriveFile('1450owknIDqDeWrWQrKcmQu20lZObZQVd')" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل ↗</button>
           </div>
         </div>
 
@@ -364,7 +362,7 @@
           </div>
           <div class="audio-controls">
             <button class="play-btn" onclick="playDriveEmbed('2. جلسة السكينة العصبية — بروتوكول BASE 90', '1GFhpmptBmccO2X2oCGB6bv-7ZYZWtIOh')" data-i18n="btn_play">▶ تشغيل</button>
-            <a onclick="openDriveFile('1GFhpmptBmccO2X2oCGB6bv-7ZYZWtIOh')" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل ↗</a>
+            <button onclick="openDriveFile('1GFhpmptBmccO2X2oCGB6bv-7ZYZWtIOh')" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل ↗</button>
           </div>
         </div>
 
@@ -378,7 +376,7 @@
           </div>
           <div class="audio-controls">
             <button class="play-btn" onclick="playDriveEmbed('3. تأملات قرآنية مع صوت الرعد والطبيعة', '1u04fdinqHGhSzXXpz6B1OMve_yU-8zxM')" data-i18n="btn_play">▶ تشغيل</button>
-            <a onclick="openDriveFile('1u04fdinqHGhSzXXpz6B1OMve_yU-8zxM')" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل ↗</a>
+            <button onclick="openDriveFile('1u04fdinqHGhSzXXpz6B1OMve_yU-8zxM')" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل ↗</button>
           </div>
         </div>
 
@@ -392,7 +390,7 @@
           </div>
           <div class="audio-controls">
             <button class="play-btn" onclick="playDriveEmbed('4. مختارات آيات السكينة والاستشفاء', '1_fI8BtLYSShe3vvNGh7qhtcP_7k45Xgk')" data-i18n="btn_play">▶ تشغيل</button>
-            <a onclick="openDriveFile('1_fI8BtLYSShe3vvNGh7qhtcP_7k45Xgk')" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل ↗</a>
+            <button onclick="openDriveFile('1_fI8BtLYSShe3vvNGh7qhtcP_7k45Xgk')" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل ↗</button>
           </div>
         </div>
 
@@ -550,7 +548,7 @@
         </div>
 
         <div class="donate-actions">
-          <button onclick="openExternal('paypal.me', '/alikaraki')" class="btn btn-primary" data-i18n="btn_paypal">
+          <button onclick="openExternal('paypal.com', '/paypalme/alikaraki')" class="btn btn-primary" data-i18n="btn_paypal">
             💳 المساهمة المباشرة عبر PayPal (alikaraki)
           </button>
           <button onclick="openWhatsApp('السلام عليكم، أرغب في دعم مشروع استعادة القراءة النبوية الأولى')" class="btn btn-outline">
@@ -585,39 +583,40 @@
   </footer>
 
   <script>
-    const PROTO = 'https' + '://';
+    const P = 'https' + '://';
+    const DRV = P + 'drive.' + 'google.com';
 
-    // 1. عداد الزيارات الحي
+    // 1. عداد الزيارات الحي الموثوق (Abacus Counter)
     (function loadCounter() {
-      const counterUrl = PROTO + 'api.counterapi.dev' + '/v1/youssefkarake-fitra-quran/visits/up';
-      fetch(counterUrl)
+      const counterApi = P + 'abacus.jasoncameron.dev' + '/hit/youssefkarake461-fitra-quran/visits';
+      fetch(counterApi)
         .then(res => res.json())
         .then(data => {
-          document.getElementById('visitCount').textContent = data.count || '1';
+          document.getElementById('visitCount').textContent = data.value || '1';
         })
         .catch(() => {
-          let localVisits = parseInt(localStorage.getItem('fitra_visits') || '100', 10) + 1;
+          let localVisits = parseInt(localStorage.getItem('fitra_visits') || '105', 10) + 1;
           localStorage.setItem('fitra_visits', localVisits);
           document.getElementById('visitCount').textContent = localVisits;
         });
     })();
 
-    // 2. دوال فتح الروابط الخارجية وملفات Google Drive بأمان تام
+    // 2. دوال فتح الروابط الخارجية وملفات Google Drive
     function openExternal(domain, path) {
-      window.open(PROTO + domain + path, '_blank');
+      window.open(P + domain + path, '_blank');
     }
 
     function openDriveFile(fileId) {
-      const url = PROTO + 'google.com' + '/file/d/' + fileId + '/view?usp=sharing';
-      window.open(url, '_blank');
+      window.open(DRV + '/file/d/' + fileId + '/view?usp=sharing', '_blank');
     }
 
+    // 3. رابط واتساب الرسمي المباشر (يتجنب حظر wa.me في بعض المتصفحات)
     function openWhatsApp(text) {
-      const url = PROTO + 'wa.me' + '/212625397974?text=' + encodeURIComponent(text);
-      window.open(url, '_blank');
+      const waUrl = P + 'whatsapp.com' + '/send?phone=212625397974&text=' + encodeURIComponent(text);
+      window.open(waUrl, '_blank');
     }
 
-    // 3. تصفية الصوتيات
+    // 4. تصفية الصوتيات
     function filterAudio(category, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -626,7 +625,7 @@
       });
     }
 
-    // 4. تشغيل الصوتيات عبر مشغل Google Drive المدمج
+    // 5. تشغيل الصوتيات عبر مشغل Google Drive المدمج الصحيح
     function playDriveEmbed(title, fileId) {
       const player = document.getElementById('stickyPlayer');
       const titleEl = document.getElementById('nowPlayingTitle');
@@ -634,7 +633,7 @@
       const fallbackBtn = document.getElementById('fallbackBtn');
 
       titleEl.textContent = '▶ ' + title;
-      frame.src = PROTO + 'google.com' + '/file/d/' + fileId + '/preview';
+      frame.src = DRV + '/file/d/' + fileId + '/preview';
       fallbackBtn.onclick = function() { openDriveFile(fileId); };
       player.classList.add('active');
     }
@@ -646,7 +645,7 @@
       player.classList.remove('active');
     }
 
-    // 5. إرسال بيانات الدراسة والتعليق عبر واتساب
+    // 6. إرسال بيانات الدراسة والتعليق عبر واتساب
     function sendStudyData(e) {
       e.preventDefault();
       const name = document.getElementById('pName').value;
@@ -667,7 +666,7 @@
       openWhatsApp(msg);
     }
 
-    // 6. نظام الترجمة الفورية (عربي / EN / FR)
+    // 7. نظام الترجمة الفورية (عربي / EN / FR)
     const translations = {
       ar: {
         dir: 'rtl',
