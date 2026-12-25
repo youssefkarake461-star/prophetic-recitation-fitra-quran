@@ -245,30 +245,17 @@
     }
     .sticky-player.active { display: flex; flex-wrap: wrap; }
     .now-playing { font-size: 0.92rem; font-weight: 600; color: var(--gold); }
-    .player-wrapper {
-      position: relative;
+        audio.custom-audio {
       width: 100%;
-      max-width: 440px;
-      height: 54px;
-      overflow: hidden;
-      border-radius: 10px;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      background: #090e16;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      max-width: 480px;
+      height: 44px;
+      border-radius: 999px;
+      outline: none;
+      filter: invert(0.92) hue-rotate(180deg) contrast(1.05);
+      border: 1px solid rgba(212, 175, 55, 0.5);
     }
-    .drive-frame {
-      position: absolute;
-      top: -12px;
-      left: -8px;
-      width: calc(100% + 52px);
-      height: 78px;
-      border: none;
-      filter: invert(0.92) hue-rotate(180deg) contrast(1.1);
-    
- }
 
-    }
-    .close-player {
+       .close-player {
       background: transparent; border: 1px solid var(--border); color: var(--text-muted);
       padding: 0.35rem 0.7rem; border-radius: 6px; cursor: pointer;
     }
@@ -356,19 +343,19 @@
         <button class="tab-btn" onclick="filterAudio('healing', this)" data-i18n="tab_healing">آيات الشفاء والسكينة</button>
       </div>
 
-      <div class="audio-list">
+            <div class="audio-list">
 
         <div class="audio-item" data-category="pure">
           <div class="audio-info">
             <h4 data-i18n="track1_title">1. سورة الفاتحة — نموذج الترتيل الفطري الأول</h4>
             <div class="audio-meta">
               <span class="tag">ترتيل صافي بدون تلحين</span>
-              <span>WAV / High Quality</span>
+              <span>عينة استماع سريعة (MP3) • للنسخة الكاملة WAV اضغط زر التحميل</span>
             </div>
           </div>
           <div class="audio-controls">
-            <button class="play-btn" onclick="playDriveEmbed('1. سورة الفاتحة — نموذج الترتيل الفطري الأول', '1450owknIDqDeWrWQrKcmQu20lZObZQVd')" data-i18n="btn_play">▶ تشغيل</button>
-            <button onclick="openDriveFile('1450owknIDqDeWrWQrKcmQu20lZObZQVd')" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل ↗</button>
+            <button class="play-btn" onclick="playDirectAudio('1. سورة الفاتحة — نموذج الترتيل الفطري الأول', 'track1.mp3', '1450owknIDqDeWrWQrKcmQu20lZObZQVd')" data-i18n="btn_play">▶ استماع للعينة</button>
+            <button onclick="openDriveFile('1450owknIDqDeWrWQrKcmQu20lZObZQVd')" class="dl-link" data-i18n="btn_open_drive">تحميل الكامل (WAV) ↗</button>
           </div>
         </div>
 
@@ -377,12 +364,12 @@
             <h4 data-i18n="track2_title">2. جلسة السكينة العصبية — بروتوكول BASE 90</h4>
             <div class="audio-meta">
               <span class="tag">تردد 1.5 Hz • العصب الحائر</span>
-              <span>إيقاع تسعيني 90 BPM</span>
+              <span>عينة استماع سريعة (MP3) • للنسخة الكاملة WAV اضغط زر التحميل</span>
             </div>
           </div>
           <div class="audio-controls">
-            <button class="play-btn" onclick="playDriveEmbed('2. جلسة السكينة العصبية — بروتوكول BASE 90', '1GFhpmptBmccO2X2oCGB6bv-7ZYZWtIOh')" data-i18n="btn_play">▶ تشغيل</button>
-            <button onclick="openDriveFile('1GFhpmptBmccO2X2oCGB6bv-7ZYZWtIOh')" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل ↗</button>
+            <button class="play-btn" onclick="playDirectAudio('2. جلسة السكينة العصبية — بروتوكول BASE 90', 'track2.mp3', '1GFhpmptBmccO2X2oCGB6bv-7ZYZWtIOh')" data-i18n="btn_play">▶ استماع للعينة</button>
+            <button onclick="openDriveFile('1GFhpmptBmccO2X2oCGB6bv-7ZYZWtIOh')" class="dl-link" data-i18n="btn_open_drive">تحميل الكامل (WAV) ↗</button>
           </div>
         </div>
 
@@ -391,12 +378,12 @@
             <h4 data-i18n="track3_title">3. تأملات قرآنية مع صوت الرعد والطبيعة</h4>
             <div class="audio-meta">
               <span class="tag">خلفية طبيعية هادئة</span>
-              <span>مكساج ترددي عميق</span>
+              <span>عينة استماع سريعة (MP3) • للنسخة الكاملة WAV اضغط زر التحميل</span>
             </div>
           </div>
           <div class="audio-controls">
-            <button class="play-btn" onclick="playDriveEmbed('3. تأملات قرآنية مع صوت الرعد والطبيعة', '1u04fdinqHGhSzXXpz6B1OMve_yU-8zxM')" data-i18n="btn_play">▶ تشغيل</button>
-            <button onclick="openDriveFile('1u04fdinqHGhSzXXpz6B1OMve_yU-8zxM')" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل ↗</button>
+            <button class="play-btn" onclick="playDirectAudio('3. تأملات قرآنية مع صوت الرعد والطبيعة', 'track3.mp3', '1u04fdinqHGhSzXXpz6B1OMve_yU-8zxM')" data-i18n="btn_play">▶ استماع للعينة</button>
+            <button onclick="openDriveFile('1u04fdinqHGhSzXXpz6B1OMve_yU-8zxM')" class="dl-link" data-i18n="btn_open_drive">تحميل الكامل (WAV) ↗</button>
           </div>
         </div>
 
@@ -405,12 +392,12 @@
             <h4 data-i18n="track4_title">4. مختارات آيات السكينة والاستشفاء</h4>
             <div class="audio-meta">
               <span class="tag">آيات الشفاء</span>
-              <span>تردد فطري متزن</span>
+              <span>عينة استماع سريعة (MP3) • للنسخة الكاملة WAV اضغط زر التحميل</span>
             </div>
           </div>
           <div class="audio-controls">
-            <button class="play-btn" onclick="playDriveEmbed('4. مختارات آيات السكينة والاستشفاء', '1_fI8BtLYSShe3vvNGh7qhtcP_7k45Xgk')" data-i18n="btn_play">▶ تشغيل</button>
-            <button onclick="openDriveFile('1_fI8BtLYSShe3vvNGh7qhtcP_7k45Xgk')" class="dl-link" data-i18n="btn_open_drive">فتح / تحميل ↗</button>
+            <button class="play-btn" onclick="playDirectAudio('4. مختارات آيات السكينة والاستشفاء', 'track4.mp3', '1_fI8BtLYSShe3vvNGh7qhtcP_7k45Xgk')" data-i18n="btn_play">▶ استماع للعينة</button>
+            <button onclick="openDriveFile('1_fI8BtLYSShe3vvNGh7qhtcP_7k45Xgk')" class="dl-link" data-i18n="btn_open_drive">تحميل الكامل (WAV) ↗</button>
           </div>
         </div>
 
@@ -582,18 +569,16 @@
     </div>
   </section>
 
-  <!-- المشغل الصوتي السفلي المدمج -->
+   <!-- المشغل الصوتي السفلي المباشر -->
   <div class="sticky-player" id="stickyPlayer">
     <div class="now-playing" id="nowPlayingTitle">جاري التحميل...</div>
-        <div class="player-wrapper">
-      <iframe id="driveAudioFrame" class="drive-frame" allow="autoplay"></iframe>
-    </div>
-
+    <audio id="mainAudioPlayer" class="custom-audio" controls preload="none"></audio>
     <div style="display:flex; gap:0.5rem; align-items:center;">
-      <button id="fallbackBtn" class="dl-link">فتح في نافذة خارجية ↗</button>
+      <button id="fallbackBtn" class="dl-link">تحميل الكامل (WAV) ↗</button>
       <button class="close-player" onclick="closePlayer()">✕</button>
     </div>
   </div>
+
 
   <!-- التذييل وعداد الزيارات -->
   <footer>
@@ -648,26 +633,29 @@
       });
     }
 
-    // 5. تشغيل الصوتيات عبر مشغل Google Drive المدمج الصحيح
-    function playDriveEmbed(title, fileId) {
+    // 5. تشغيل عينات MP3 مباشرة مع إبقاء رابط WAV للتحميل من Google Drive
+    function playDirectAudio(title, mp3File, driveFileId) {
       const player = document.getElementById('stickyPlayer');
       const titleEl = document.getElementById('nowPlayingTitle');
-      const frame = document.getElementById('driveAudioFrame');
+      const audio = document.getElementById('mainAudioPlayer');
       const fallbackBtn = document.getElementById('fallbackBtn');
 
       titleEl.textContent = '▶ ' + title;
-      frame.src = DRV + '/file/d/' + fileId + '/preview';
-      fallbackBtn.onclick = function() { openDriveFile(fileId); };
+      audio.src = mp3File;
+      audio.play();
+      fallbackBtn.onclick = function() { openDriveFile(driveFileId); };
       player.classList.add('active');
     }
 
     function closePlayer() {
       const player = document.getElementById('stickyPlayer');
-      const frame = document.getElementById('driveAudioFrame');
-      frame.src = '';
+      const audio = document.getElementById('mainAudioPlayer');
+      audio.pause();
+      audio.src = '';
       player.classList.remove('active');
     }
 
+    
     // 6. إرسال بيانات الدراسة والتعليق عبر واتساب
     function sendStudyData(e) {
       e.preventDefault();
