@@ -471,7 +471,8 @@
           <a onclick="openDriveFile('1-K1mhcOUVJ8Hq9mJBemGiQN1IbzTrPZs')">📄 تحميل ملف التوثيق والأدلة الثاني (PDF) ↗</a>
         </div>
       </div>
-    </div>
+         <div id="dynamicResearchList"></div>
+ </div>
   </section>
 
   <!-- قسم المشاركة في الدراسة -->
@@ -800,6 +801,78 @@
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.innerHTML = dict[key];
       });
+       // 6. السحب التلقائي للصوتيات والأبحاث من Google Sheets
+    const SHEET_ID = '1ufskSikhWardAz6306Ltyr-QJJvYsW6pZ_Nlr5QziA8';
+        const SHEET_URL = 'https://docs.' + 'google.com' + '/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json';
+
+    function extractDriveId(input) {
+      if (!input) return '';
+      const match = input.match(/\/d\/([a-zA-Z0-9_-]+)/) || input.match(/id=([a-zA-Z0-9_-]+)/);
+      return match ? match[1] : input.trim();
+    }
+
+    async function loadFromGoogleSheet() {
+      try {
+        const res = await fetch(SHEET_URL);
+        const text = await res.text();
+        const json = JSON.parse(text.substring(47).slice(0, -2));
+        const rows = json.table.rows;
+
+        const audioList = document.querySelector('.audio-list');
+        const researchList = document.getElementById('dynamicResearchList');
+
+        rows.forEach(row => {
+          const cells = row.c || [];
+          const type = (cells[0]?.v || '').toString().trim().toLowerCase();
+          const category = (cells[1]?.v || 'pure').toString().trim().toLowerCase();
+          const title = (cells[2]?.v || '').toString().trim();
+          const tag = (cells[3]?.v || '').toString().trim();
+          const desc = (cells[4]?.v || '').toString().trim();
+          const mp3Url = (cells[5]?.v || '').toString().trim();
+          const rawDrive = (cells[6]?.v || '').toString().trim();
+          const driveId = extractDriveId(rawDrive);
+
+          if (!title) return;
+
+          if (type === 'audio' && audioList) {
+            const item = document.createElement('div');
+            item.className = 'audio-item';
+            item.setAttribute('data-category', category);
+            item.innerHTML = `
+              <div class="audio-info">
+                <h4>${title}</h4>
+                <div class="audio-meta">
+                  ${tag ? `<span class="tag">${tag}</span>` : ''}
+                  <span>${desc || 'عينة استماع سريعة • للنسخة الكاملة اضغط زر التحميل'}</span>
+                </div>
+              </div>
+              <div class="audio-controls">
+                ${mp3Url ? `<button class="play-btn" onclick="playDirectAudio('${title.replace(/'/g, "\\'")}', '${mp3Url}', '${driveId}')">▶ استماع للعينة</button>` : ''}
+                ${driveId ? `<button onclick="openDriveFile('${driveId}')" class="dl-link">تحميل الكامل (WAV) ↗</button>` : ''}
+              </div>     
+            `;
+            audioList.appendChild(item);
+          } else if (type === 'research' && researchList) {
+            const card = document.createElement('div');
+            card.className = 'research-item';
+            card.style.marginTop = '1.2rem';
+            card.innerHTML = `
+              ${tag ? `<span class="tag" style="margin-bottom:0.6rem; display:inline-block;">${tag}</span>` : ''}
+              <h3>${title}</h3>
+              <p style="white-space:pre-line;">${desc}</p>
+              ${rawDrive ? `<div class="research-links"><a href="${rawDrive.startsWith('http') ? rawDrive : 'https://drive.' + 'google.com' + '/file/d/' + driveId + '/view'}" target="_blank">فتح الوثيقة / المرجع الكامل ↗</a></div>` : ''}
+
+            `;
+            researchList.appendChild(card);
+          }
+        });
+      } catch (e) {
+        console.log('Sheet sync info:', e);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadFromGoogleSheet);
+ 
     }
   </script>
 </body>
