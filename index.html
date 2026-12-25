@@ -815,7 +815,8 @@
       try {
         const res = await fetch(SHEET_URL);
         const text = await res.text();
-        const json = JSON.parse(text.substring(47).slice(0, -2));
+        const json = JSON.parse(text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1));
+
         const rows = json.table.rows;
 
         const audioList = document.querySelector('.audio-list');
