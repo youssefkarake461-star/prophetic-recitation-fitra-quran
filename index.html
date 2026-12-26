@@ -616,9 +616,13 @@
     }
 
     function openDriveFile(fileId) {
-      window.open(DRV + '/file/d/' + fileId + '/view?usp=sharing', '_blank');
+      if (!fileId) return;
+      if (fileId.startsWith('http')) {
+        window.open(fileId, '_blank');
+      } else {
+        window.open(DRV + '/file/d/' + fileId + '/view?usp=sharing', '_blank');
+      }
     }
-
     // 3. رابط واتساب الرسمي المباشر (يتجنب حظر wa.me في بعض المتصفحات)
     function openWhatsApp(text) {
       const waUrl = P + 'api.' + 'whatsapp.com' + '/send?phone=212625397974&text=' + encodeURIComponent(text);
